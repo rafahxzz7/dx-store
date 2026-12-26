@@ -75,7 +75,6 @@
   /* ---------- topo fixo ---------- */
   .bar{position:fixed; top:0; left:0; width:100%; height:3px; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,var(--red),var(--volt)); z-index:70}
   .nav{position:fixed; top:0; left:0; right:0; z-index:60; transition:background .3s, box-shadow .3s}
-  .nav > .wrap{transition:background .3s}
   .nav.solid{background:rgba(9,8,11,.84); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:0 1px 0 rgba(255,42,61,.28)}
   .nav .wrap{display:flex; align-items:center; gap:30px; height:74px; position:relative}
   .brand{display:flex; align-items:center; gap:12px; text-decoration:none; margin-right:auto}
@@ -186,7 +185,7 @@
   .tapes{position:relative; height:clamp(120px,15vw,180px); overflow:hidden; margin:-30px 0; z-index:5}
   .tape{position:absolute; left:-6%; width:112%; top:50%; padding:15px 0 11px; white-space:nowrap; overflow:hidden}
   .tape--a{background:var(--red); color:#fff; transform:translateY(-50%) rotate(-3.2deg); z-index:2; box-shadow:0 10px 34px rgba(229,16,31,.4)}
-  .tape--b{background:var(--pine); color:#fff; transform:translateY(-50%) rotate(3.2deg)}
+  .tape--b{background:var(--bone); color:#141014; transform:translateY(-50%) rotate(3.2deg)}
   .tape-track{display:inline-flex; gap:30px; padding-right:30px; animation:corre 34s linear infinite; font:400 clamp(1.3rem,2.3vw,1.9rem)/1 var(--display); text-transform:uppercase; letter-spacing:.03em}
   .tape--b .tape-track{animation-direction:reverse; animation-duration:40s}
   .tape-track i{font-style:normal; opacity:.75}
@@ -425,94 +424,34 @@
   .adm-list svg{width:26px; height:26px}
   .adm-list small{display:block; font-weight:600; opacity:.75; font-size:.85rem}
 
-  /* ================= NATAL ================= */
-  :root{--pine:#1F8F4E; --pine-2:#0E5A2F; --gold2:#FFD66B}
-  #neve{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:94}
-  /* faixa da promo no topo */
-  .promo-bar{display:flex; align-items:center; justify-content:center; gap:14px; min-height:40px; padding:6px 14px; text-decoration:none; color:#fff; position:relative; overflow:hidden;
-    background:repeating-linear-gradient(-45deg, #C30D1B 0 16px, #E5101F 16px 32px); background-size:45px 45px; animation:listra 1.6s linear infinite; font-weight:700; font-size:.95rem; text-align:center}
-  .promo-bar[hidden]{display:none}
-  @keyframes listra{to{background-position:45px 0}}
-  .promo-bar b{color:var(--gold2)}
-  .promo-bar .pb-curta{display:none}
-  .promo-bar .pb-tempo{font:600 1.15rem/1 var(--hud); letter-spacing:.06em; background:rgba(0,0,0,.35); padding:5px 10px 3px; white-space:nowrap}
-  .promo-bar .pb-ir{background:var(--volt); color:#120F0A; padding:5px 12px; font-weight:800; white-space:nowrap; clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
-  @media (max-width:760px){ .promo-bar .pb-longa{display:none} .promo-bar .pb-curta{display:inline} .promo-bar .pb-ir{display:none} .promo-bar{font-size:.86rem; gap:10px} }
-  /* pisca-pisca */
-  .luzes{position:absolute; left:0; right:0; top:100%; height:34px; display:flex; justify-content:center; overflow:hidden; pointer-events:none;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='34'%3E%3Cpath d='M0 3Q32 22 64 3' fill='none' stroke='%23222' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 0}
-  .luzes i{flex:0 0 64px; position:relative}
-  .luzes i::after{content:""; position:absolute; left:28px; top:12px; width:9px; height:15px; border-radius:50% 50% 50% 50%/40% 40% 60% 60%; background:var(--c); box-shadow:0 0 10px 2px var(--c); animation:pisca2 1.4s steps(1) infinite; animation-delay:var(--a)}
-  .luzes i::before{content:""; position:absolute; left:29px; top:9px; width:7px; height:5px; background:#3a3a3a; border-radius:1px}
-  @keyframes pisca2{50%{opacity:.25; box-shadow:none}}
-  /* gorro de Natal na logo */
-  .gorro{position:relative; display:inline-block; flex:none}
-  .gorro > svg.hat{position:absolute; width:62%; height:auto; left:-18%; top:-36%; transform:rotate(-24deg); z-index:2; pointer-events:none; filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
-  .badge svg.hat{position:absolute; inset:auto; width:40%; height:auto; left:8%; top:4%; transform:rotate(-28deg); animation:none; z-index:3; filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
-  /* adesivo da promo no palco */
-  .sticker{position:absolute; right:-2%; bottom:15%; z-index:5; pointer-events:auto; width:150px; aspect-ratio:1; display:grid; place-items:center; text-align:center; text-decoration:none; color:#120F0A;
-    background:radial-gradient(circle at 35% 30%, #FFE9A3, var(--volt) 55%, #E39A00); clip-path:polygon(50% 0,61% 11%,76% 5%,80% 20%,95% 24%,89% 39%,100% 50%,89% 61%,95% 76%,80% 80%,76% 95%,61% 89%,50% 100%,39% 89%,24% 95%,20% 80%,5% 76%,11% 61%,0 50%,11% 39%,5% 24%,20% 20%,24% 5%,39% 11%);
-    animation:gira-ad 12s linear infinite; filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
-  .sticker span{display:block; animation:gira-ad 12s linear infinite reverse; font:400 .95rem/1.05 var(--display); text-transform:uppercase; padding:0 18px}
-  .sticker b{display:block; font:400 1.45rem/1 var(--display); color:var(--red)}
-  @keyframes gira-ad{to{transform:rotate(360deg)}}
-  @media (max-width:980px){ .sticker{width:124px; right:0; bottom:8%} .sticker b{font-size:1.2rem} .sticker span{font-size:.8rem} }
-
-  /* seção da promoção */
-  #promo{overflow:hidden; background:
-      radial-gradient(45% 55% at 78% 50%, rgba(255,194,26,.18), transparent 70%),
-      radial-gradient(40% 50% at 0% 100%, rgba(31,143,78,.25), transparent 70%),
-      linear-gradient(180deg, #0B0A0D, #120A0D 50%, #0B0A0D)}
-  #promo[hidden]{display:none}
-  .promo{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(30px,5vw,70px); align-items:center}
-  .promo-chip{display:inline-flex; align-items:center; gap:9px; padding:9px 16px 7px; background:var(--pine); color:#fff; font:600 1.2rem/1 var(--hud); letter-spacing:.06em; text-transform:uppercase; clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-  .promo h2{margin:20px 0 18px; font-size:clamp(2.5rem,5.6vw,4.6rem); line-height:.95}
-  .promo h2 .ln + .ln{margin-top:.06em}
-  #pr-l1{font-size:.72em}
-  .promo h2 .ouro{font-size:1.5em; line-height:.9; background:linear-gradient(100deg,#E39A00 0%,#FFD66B 30%,#FFF6D6 45%,#FFC21A 60%,#E39A00 100%); background-size:250% 100%;
-    -webkit-background-clip:text; background-clip:text; color:transparent; animation:ouro 3.5s ease-in-out infinite; filter:drop-shadow(0 0 24px rgba(255,194,26,.35)); padding-right:.06em}
+  /* ================= ANO NOVO ================= */
+  #fogos{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:94}
+  .virada{display:flex; align-items:center; justify-content:center; gap:14px; min-height:40px; padding:6px 14px; text-decoration:none; color:#120F0A; text-align:center; font-weight:800; font-size:.95rem;
+    background:linear-gradient(100deg,#D89000,#FFD66B 30%,#FFF3C9 45%,#FFC21A 60%,#D89000); background-size:250% 100%; animation:ouro 5s ease-in-out infinite}
+  .virada[hidden]{display:none}
+  .virada .vt{font:600 1.2rem/1 var(--hud); letter-spacing:.06em; background:#120F0A; color:var(--volt); padding:5px 10px 3px; white-space:nowrap}
   @keyframes ouro{0%,100%{background-position:100% 0} 50%{background-position:0 0}}
-  .promo .lead{max-width:48ch}
-  .regras{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 26px; padding:0; list-style:none}
-  .regras li{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; background:#1C1820; font-weight:700; clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-  .regras svg{width:20px; height:20px; color:var(--volt)}
-  .conta{margin:0 0 28px}
-  .conta-lbl{font:600 1.25rem/1 var(--hud); letter-spacing:.12em; text-transform:uppercase; color:var(--smoke); margin-bottom:10px}
-  .conta-dig{display:flex; gap:10px}
-  .conta-dig div{min-width:84px; padding:12px 8px 8px; text-align:center; background:linear-gradient(180deg,#26202C,#141117); border-top:3px solid var(--red);
-    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-  .conta-dig b{display:block; font:600 clamp(2.6rem,5vw,3.6rem)/.85 var(--hud); color:#fff}
-  .conta-dig small{font:500 1rem/1 var(--hud); letter-spacing:.12em; text-transform:uppercase; color:var(--smoke)}
-  .letras{margin:18px 0 0; font-size:.86rem; color:#8E878D; max-width:56ch}
-  /* cena do presente */
-  .gift-scene{position:relative; display:grid; place-items:center; min-height:520px}
-  .gift-glow{position:absolute; width:120%; aspect-ratio:1; border-radius:50%; background:repeating-conic-gradient(rgba(255,214,107,.32) 0 6deg, transparent 6deg 18deg);
-    -webkit-mask:radial-gradient(circle, #000 0 14%, transparent 60%); mask:radial-gradient(circle, #000 0 14%, transparent 60%); animation:gira 22s linear infinite; opacity:.5; transition:opacity .6s}
-  .gift-scene.aberto .gift-glow{opacity:1}
-  .gift-btn{position:relative; z-index:2; width:min(360px,82vw); padding:0; border:0; background:none; cursor:pointer}
-  .gift-btn svg{width:100%; height:auto; overflow:visible; display:block}
-  .gift-btn .tampa{transform-box:fill-box; transform-origin:50% 100%; transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
-  .gift-scene.aberto .tampa{transform:translate(-26px,-120px) rotate(-22deg)}
-  .gift-btn .corpo{transform-box:fill-box; transform-origin:50% 100%}
-  .gift-scene:not(.aberto) .gift-btn .corpo{animation:sacode 2.6s ease-in-out infinite}
-  @keyframes sacode{0%,70%,100%{transform:none} 74%{transform:rotate(-3deg)} 78%{transform:rotate(3deg)} 82%{transform:rotate(-2deg)} 86%{transform:rotate(1deg)}}
-  .ticket{position:absolute; z-index:1; left:50%; top:46%; width:min(300px,70vw); transform:translate(-50%,10%) scale(.6) rotate(0); opacity:0;
-    transition:transform 1s cubic-bezier(.2,1.3,.4,1) .25s, opacity .4s .25s; pointer-events:none}
-  .gift-scene.aberto .ticket{transform:translate(-50%,-118%) scale(1) rotate(-6deg); opacity:1; z-index:3}
-  .ticket-in{position:relative; padding:20px 22px 18px 30px; color:#1A1205; background:linear-gradient(115deg,#E7A000,#FFD66B 35%,#FFF3C9 48%,#FFC21A 62%,#D88F00);
-    -webkit-mask:radial-gradient(circle at 0 50%, transparent 12px, #000 13px); mask:radial-gradient(circle at 0 50%, transparent 12px, #000 13px); box-shadow:0 20px 40px rgba(0,0,0,.5)}
-  .ticket-in::after{content:""; position:absolute; left:18px; top:10px; bottom:10px; border-left:2px dashed rgba(26,18,5,.35)}
-  .ticket small{display:block; font:600 1.05rem/1 var(--hud); letter-spacing:.14em; text-transform:uppercase}
-  .ticket b{display:block; margin:6px 0 2px; font:400 2.6rem/.9 var(--display); text-transform:uppercase}
-  .ticket i{font:400 1.35rem/1 var(--brush); font-style:normal; color:#A30B16}
-  .gift-dica{position:absolute; bottom:10px; left:0; right:0; text-align:center; font:500 1.2rem/1 var(--hud); letter-spacing:.12em; text-transform:uppercase; color:var(--smoke)}
-  .arvore-mini{position:absolute; z-index:1; left:0; bottom:40px; width:130px}
-  @media (max-width:860px){ .promo{grid-template-columns:minmax(0,1fr)} .gift-scene{min-height:460px} .arvore-mini{width:96px; left:-4px} .conta-dig div{min-width:0; flex:1} }
-  /* árvore */
-  .arvore .estrela{transform-box:fill-box; transform-origin:center; animation:gira 8s linear infinite}
-  .arvore .bola{animation:pisca2 1.6s steps(1) infinite}
-  .final .arvore-final{width:120px; height:auto; margin:0 auto 6px; display:block; filter:drop-shadow(0 0 22px rgba(255,214,107,.35))}
-  @media (prefers-reduced-motion:reduce){ #neve{display:none} }
+  @media (max-width:760px){ .virada{font-size:.86rem; gap:10px} .virada .vl{display:none} }
+  .luzes{position:absolute; left:0; right:0; top:100%; height:34px; display:flex; justify-content:center; overflow:hidden; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='34'%3E%3Cpath d='M0 3Q32 22 64 3' fill='none' stroke='%23333' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 0}
+  .luzes i{flex:0 0 64px; position:relative}
+  .luzes i::after{content:""; position:absolute; left:28px; top:13px; width:10px; height:10px; border-radius:50%; background:var(--c); box-shadow:0 0 12px 3px var(--c); animation:pisca2 1.8s ease-in-out infinite; animation-delay:var(--a)}
+  @keyframes pisca2{50%{opacity:.3; box-shadow:none}}
+  .festa{position:relative; display:inline-block; flex:none}
+  .festa > svg.chapeu{position:absolute; width:46%; height:auto; left:-6%; top:-42%; transform:rotate(-20deg); z-index:2; pointer-events:none; filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+  .badge svg.chapeu{position:absolute; inset:auto; width:32%; height:auto; left:12%; top:-2%; transform:rotate(-24deg); animation:none; z-index:3; filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+  .sticker{position:absolute; right:-2%; bottom:15%; z-index:5; pointer-events:auto; width:150px; aspect-ratio:1; display:grid; place-items:center; text-align:center; text-decoration:none; color:#120F0A;
+    background:radial-gradient(circle at 35% 30%, #FFF3C9, var(--volt) 55%, #D89000); clip-path:polygon(50% 0,61% 11%,76% 5%,80% 20%,95% 24%,89% 39%,100% 50%,89% 61%,95% 76%,80% 80%,76% 95%,61% 89%,50% 100%,39% 89%,24% 95%,20% 80%,5% 76%,11% 61%,0 50%,11% 39%,5% 24%,20% 20%,24% 5%,39% 11%);
+    animation:gira-ad 14s linear infinite; filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+  .sticker span{display:block; animation:gira-ad 14s linear infinite reverse; font:400 .95rem/1.05 var(--display); text-transform:uppercase; padding:0 18px}
+  .sticker b{display:block; font:400 2rem/1 var(--display); color:var(--red)}
+  @keyframes gira-ad{to{transform:rotate(360deg)}}
+  @media (max-width:980px){ .sticker{width:120px; right:0; bottom:8%} .sticker b{font-size:1.6rem} .sticker span{font-size:.8rem} }
+  .ano{display:block; margin:0 auto 4px; font:400 clamp(5rem,16vw,12rem)/.85 var(--display); letter-spacing:.02em;
+    background:linear-gradient(100deg,#D89000 0%,#FFD66B 30%,#FFF6D6 45%,#FFC21A 60%,#D89000 100%); background-size:250% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent; animation:ouro 4s ease-in-out infinite; filter:drop-shadow(0 0 30px rgba(255,194,26,.35)); transform:skewX(-7deg)}
+  .tape--b{background:var(--volt) !important; color:#120F0A !important}
+  @media (prefers-reduced-motion:reduce){ #fogos{display:none} }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; transition-delay:0s !important; scroll-behavior:auto !important}
     .ember{display:none}
@@ -535,28 +474,21 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></g></symbol>
   <symbol id="i-replay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 12a7.8 7.8 0 1 0 2.3-5.5"/><path d="M4 3.8v4.6h4.6"/></g></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="1"/><path d="M2.5 9h19v-3h-19Z M12 6v14.5"/><path d="M12 6C9 6 7 2.5 9.2 2.5 11 2.5 12 6 12 6Zm0 0c3 0 5-3.5 2.8-3.5C13 2.5 12 6 12 6Z"/></g></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
-  <symbol id="i-tree" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 6.5 9.5h3L5 15h4l-4.5 5.5h15L15 15h4l-4.5-5.5h3Z"/><rect x="10.6" y="20" width="2.8" height="3" fill="currentColor"/></symbol>
-  <symbol id="i-hat" viewBox="0 0 100 80"><path d="M14 58C22 30 44 8 70 10c14 1 20 14 22 30-8-10-18-14-26-10-10 5-16 18-18 28Z" fill="#E5101F"/><path d="M30 46C40 26 56 14 70 14c-10 4-22 16-28 34Z" fill="#FF4A57" opacity=".6"/>
-    <rect x="6" y="52" width="58" height="18" rx="9" fill="#F7F3EE"/><circle cx="92" cy="44" r="10" fill="#F7F3EE"/><g fill="#DDD6D0"><circle cx="18" cy="62" r="2"/><circle cx="34" cy="58" r="2"/><circle cx="50" cy="63" r="2"/><circle cx="89" cy="41" r="2"/></g></symbol>
+  <symbol id="i-chapeu" viewBox="0 0 60 80"><path d="M30 6 6 72h48Z" fill="#FFC21A"/><path d="M30 6 18 39l9 33h-9L6 72Z" fill="#E39A00"/>
+    <path d="M14 50 41 30M10 64l38-27M23 72l26-19" stroke="#E5101F" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="7" r="7" fill="#F4EFEA"/><circle cx="27" cy="5" r="2" fill="#fff"/>
+    <rect x="3" y="68" width="54" height="9" rx="4.5" fill="#F4EFEA"/></symbol>
+  <symbol id="i-taca" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-.8 6a3.2 3.2 0 0 1-6.4 0Z M12 12.2V20M8.5 21h7"/></g></symbol>
   <symbol id="i-brush" viewBox="0 0 300 20" preserveAspectRatio="none"><path fill="currentColor" d="M4 12C40 5 110 3 170 4s104 1 126 4l-2 5c-30 2-90 3-150 4S30 19 8 18Z"/><path fill="currentColor" opacity=".55" d="M30 17c60-1 150-3 230-5l-1 2c-80 2-170 4-229 5Z"/></symbol>
 </svg>
 
 <div class="bar" id="bar" aria-hidden="true"></div>
-<canvas id="neve" aria-hidden="true"></canvas>
+<canvas id="fogos" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
-  <a class="promo-bar" id="promo-bar" href="#promo" hidden>
-    <span>🎁</span>
-    <span class="pb-longa" id="pb-longa"></span><span class="pb-curta" id="pb-curta"></span>
-    <span class="pb-tempo" id="pb-tempo"></span>
-    <span class="pb-ir">Ver promo</span>
-  </a>
+  <a class="virada" id="virada" data-grupo hidden><span>🥂</span><span id="vir-txt"></span><span class="vt" id="vir-tempo"></span></a>
   <div class="wrap">
-    <a class="brand" href="#topo" aria-label="DX STORE, início"><span class="gorro"><svg class="hat" viewBox="0 0 100 80" aria-hidden="true"><use href="#i-hat"/></svg><img data-logo alt=""></span><b>DX STORE</b></a>
+    <a class="brand" href="#topo" aria-label="DX STORE, início"><span class="festa"><svg class="chapeu" viewBox="0 0 60 80" aria-hidden="true"><use href="#i-chapeu"/></svg><img data-logo alt=""></span><b>DX STORE</b></a>
     <nav class="nav-links" aria-label="Seções">
-      <a href="#promo" id="nav-promo" style="color:var(--volt)" hidden>🎁 Promo de Natal</a>
       <a href="#referencias">Referências</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#pedido">Monte seu pedido</a>
@@ -576,7 +508,7 @@
     <div class="scan" aria-hidden="true"></div>
     <div class="wrap">
       <div>
-        <span class="chip"><svg aria-hidden="true"><use href="#i-tree"/></svg>Natal DX · Loja de contas de Free Fire</span>
+        <span class="chip"><svg aria-hidden="true"><use href="#i-taca"/></svg>Ano novo DX · Loja de contas de Free Fire</span>
         <h1 id="t-hero"><span class="ln"><span>Conta top</span></span><span class="ln"><span>é na <span class="dx">DX.</span></span></span></h1>
         <span class="tag">Confiança sempre!<svg aria-hidden="true"><use href="#i-brush"/></svg></span>
         <p class="lead">Contas de Free Fire de alta qualidade, com entrega rápida e compra segura. Chama no PV e garanta a sua!</p>
@@ -596,73 +528,13 @@
         <div class="badge">
           <svg viewBox="0 0 100 100"><defs><path id="anel" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><text><textPath href="#anel" textLength="254" lengthAdjust="spacing">CONFIANÇA SEMPRE ✦ FAMÍLIA DX ✦</textPath></text></svg>
           <img data-logo alt="">
-          <svg class="hat" viewBox="0 0 100 80"><use href="#i-hat"/></svg>
+          <svg class="chapeu" viewBox="0 0 60 80" aria-hidden="true"><use href="#i-chapeu"/></svg>
         </div>
-        <a class="sticker" id="sticker" href="#promo" hidden><span>Só 23/12<b>Passe Elite</b>de brinde</span></a>
+        <a class="sticker" data-grupo><span>Ano novo<b>2027</b>conta nova</span></a>
         <div class="frame-wrap">
           <div class="frame" id="frame"><div class="shots" id="shots"></div></div>
           <i class="br br-tl"></i><i class="br br-br"></i>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROMOÇÃO DE NATAL -->
-  <section class="pad" id="promo" aria-labelledby="t-promo" hidden>
-    <div class="wrap promo">
-      <div>
-        <span class="promo-chip"><svg width="18" height="18" aria-hidden="true"><use href="#i-tree"/></svg><span id="pr-chip"></span></span>
-        <h2 id="t-promo"><span class="ln sk" id="pr-l1"></span><span class="ln sk"><span class="ouro" id="pr-l2"></span></span><span class="ln sk" id="pr-l3"></span></h2>
-        <p class="lead" id="pr-texto"></p>
-        <ul class="regras" id="pr-regras"></ul>
-        <div class="conta" aria-live="off">
-          <p class="conta-lbl" id="pr-conta-lbl"></p>
-          <div class="conta-dig"><div><b id="cd-h">00</b><small>horas</small></div><div><b id="cd-m">00</b><small>min</small></div><div><b id="cd-s">00</b><small>seg</small></div></div>
-        </div>
-        <div class="ctas">
-          <a class="btn btn--volt" id="pr-cta" data-pv><svg aria-hidden="true"><use href="#i-gift"/></svg><span>Garantir meu presente</span></a>
-          <a class="btn btn--line" data-grupo><svg aria-hidden="true"><use href="#i-zap"/></svg><span>Entrar no grupo</span></a>
-        </div>
-        <p class="letras" id="pr-letras"></p>
-      </div>
-      <div class="gift-scene" id="gift">
-        <div class="gift-glow" aria-hidden="true"></div>
-        <svg class="arvore arvore-mini" viewBox="0 0 120 150" aria-hidden="true">
-  <defs><linearGradient id="gPina" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DB866"/><stop offset="1" stop-color="#0E5A2F"/></linearGradient></defs>
-  <rect x="53" y="128" width="14" height="18" fill="#6B3E1F"/>
-  <path d="M60 20 30 64h14L20 98h16L8 132h104L84 98h16L76 64h14Z" fill="url(#gPina)"/>
-  <path d="M38 60 Q60 70 80 58 M30 94 Q60 108 92 92 M20 128 Q60 140 102 126" fill="none" stroke="#FFD66B" stroke-width="3" stroke-linecap="round"/>
-  <g><circle class="bola" cx="50" cy="76" r="5" fill="#FF2A3D"/><circle class="bola" cx="74" cy="84" r="5" fill="#FFD66B" style="animation-delay:.4s"/><circle class="bola" cx="42" cy="112" r="5.5" fill="#F4EFEA" style="animation-delay:.8s"/>
-  <circle class="bola" cx="66" cy="118" r="5.5" fill="#FF2A3D" style="animation-delay:.2s"/><circle class="bola" cx="90" cy="116" r="5" fill="#5AB0FF" style="animation-delay:1s"/><circle class="bola" cx="60" cy="48" r="4.5" fill="#5AB0FF" style="animation-delay:.6s"/></g>
-  <path class="estrela" d="M60 2l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L60 26.2l-9.4 4.9 1.8-10.5-7.7-7.5 10.6-1.5Z" fill="#FFD66B" stroke="#E39A00" stroke-width="1.5"/>
-</svg>
-        <div class="ticket" aria-hidden="true"><div class="ticket-in"><small id="tk-top"></small><b id="tk-nome"></b><i id="tk-sub"></i></div></div>
-        <button class="gift-btn" type="button" id="gift-btn" aria-label="Abrir o presente">
-          <svg viewBox="0 0 300 300" aria-hidden="true">
-            <defs>
-              <linearGradient id="gCaixa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0182A"/><stop offset="1" stop-color="#9C0712"/></linearGradient>
-              <linearGradient id="gFita" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E39A00"/><stop offset=".5" stop-color="#FFE48A"/><stop offset="1" stop-color="#E39A00"/></linearGradient>
-            </defs>
-            <ellipse cx="150" cy="288" rx="120" ry="10" fill="rgba(0,0,0,.55)"/>
-            <g class="corpo">
-              <rect x="44" y="140" width="212" height="148" fill="url(#gCaixa)"/>
-              <rect x="44" y="140" width="212" height="14" fill="rgba(0,0,0,.25)"/>
-              <rect x="134" y="140" width="32" height="148" fill="url(#gFita)"/>
-              <g fill="rgba(255,255,255,.12)"><circle cx="80" cy="190" r="6"/><circle cx="210" cy="230" r="6"/><circle cx="95" cy="255" r="4"/><circle cx="220" cy="178" r="4"/></g>
-              <text x="90" y="232" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="34" fill="rgba(255,255,255,.18)">DX</text>
-            </g>
-            <g class="tampa">
-              <rect x="32" y="104" width="236" height="40" fill="url(#gCaixa)"/>
-              <rect x="32" y="104" width="236" height="8" fill="rgba(255,255,255,.18)"/>
-              <rect x="134" y="104" width="32" height="40" fill="url(#gFita)"/>
-              <path d="M150 104C118 104 88 62 112 52c18-7 32 26 38 52Z" fill="url(#gFita)" stroke="#C88400" stroke-width="2"/>
-              <path d="M150 104C182 104 212 62 188 52c-18-7-32 26-38 52Z" fill="url(#gFita)" stroke="#C88400" stroke-width="2"/>
-              <path d="M150 104 132 136M150 104l18 32" stroke="#E39A00" stroke-width="10" stroke-linecap="round"/>
-              <circle cx="150" cy="102" r="12" fill="#FFD66B" stroke="#C88400" stroke-width="2"/>
-            </g>
-          </svg>
-        </button>
-        <p class="gift-dica" id="gift-dica">Toque no presente</p>
       </div>
     </div>
   </section>
@@ -712,14 +584,12 @@
                   <rect x="66" y="180" width="9" height="72" fill="#5A5363"/><rect x="161" y="180" width="9" height="72" fill="#5A5363"/>
                   <polygon points="188,170 196,166 196,238 188,242" fill="#3E3946"/>
                   <rect x="66" y="196" width="104" height="4" fill="#FF2A3D"/>
-                  <rect x="112" y="180" width="12" height="72" fill="#FFC21A"/>
-                  <text x="92" y="241" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="26" fill="#FF2A3D" letter-spacing="1">DX</text>
+                  <text x="118" y="241" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="30" fill="#FF2A3D" letter-spacing="1">DX</text>
                   <g class="lid">
                     <polygon points="62,168 90,152 200,152 172,168" fill="url(#gTampa)"/>
                     <rect x="62" y="168" width="110" height="13" fill="#46404F"/>
                     <polygon points="172,168 200,152 200,165 172,181" fill="#2C2833"/>
                     <rect x="62" y="173" width="110" height="3" fill="#FF2A3D"/>
-                    <path d="M118 158c-14-12-30-8-24 0 4 5 14 4 24 0Zm0 0c14-12 30-8 24 0-4 5-14 4-24 0Z" fill="#FFC21A" stroke="#C88400" stroke-width="1.2"/>
                     <rect x="104" y="156" width="28" height="7" rx="3" fill="#1C1A21" transform="skewX(-40)" transform-origin="118 160"/>
                   </g>
                 </g>
@@ -850,22 +720,14 @@
     <div class="embers" data-n="18" aria-hidden="true"></div>
     <img class="deco deco-l" data-img="skin-05" alt="" aria-hidden="true"><img class="deco deco-r" data-img="skin-04" alt="" aria-hidden="true">
     <div class="wrap">
-      <svg class="arvore arvore-final" viewBox="0 0 120 150" aria-hidden="true">
-  <defs><linearGradient id="gPinb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DB866"/><stop offset="1" stop-color="#0E5A2F"/></linearGradient></defs>
-  <rect x="53" y="128" width="14" height="18" fill="#6B3E1F"/>
-  <path d="M60 20 30 64h14L20 98h16L8 132h104L84 98h16L76 64h14Z" fill="url(#gPinb)"/>
-  <path d="M38 60 Q60 70 80 58 M30 94 Q60 108 92 92 M20 128 Q60 140 102 126" fill="none" stroke="#FFD66B" stroke-width="3" stroke-linecap="round"/>
-  <g><circle class="bola" cx="50" cy="76" r="5" fill="#FF2A3D"/><circle class="bola" cx="74" cy="84" r="5" fill="#FFD66B" style="animation-delay:.4s"/><circle class="bola" cx="42" cy="112" r="5.5" fill="#F4EFEA" style="animation-delay:.8s"/>
-  <circle class="bola" cx="66" cy="118" r="5.5" fill="#FF2A3D" style="animation-delay:.2s"/><circle class="bola" cx="90" cy="116" r="5" fill="#5AB0FF" style="animation-delay:1s"/><circle class="bola" cx="60" cy="48" r="4.5" fill="#5AB0FF" style="animation-delay:.6s"/></g>
-  <path class="estrela" d="M60 2l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L60 26.2l-9.4 4.9 1.8-10.5-7.7-7.5 10.6-1.5Z" fill="#FFD66B" stroke="#E39A00" stroke-width="1.5"/>
-</svg>
+      <span class="ano" aria-hidden="true">2027</span>
       <h2 id="t-final"><span class="sk">Bora pro <span class="red">lobby?</span></span></h2>
       <p>Entra no grupo da família DX, chama no PV e garanta a sua conta.</p>
       <div class="ctas">
         <a class="btn btn--volt" data-grupo><svg aria-hidden="true"><use href="#i-plane"/></svg><span>Decolar pro grupo</span></a>
         <a class="btn btn--line" data-insta><svg aria-hidden="true"><use href="#i-insta"/></svg><span>Seguir no Instagram</span></a>
       </div>
-      <span class="bye">Feliz Natal, família DX! 🎄</span>
+      <span class="bye">Feliz 2027, família DX! 🥂</span>
     </div>
   </section>
 </main>
@@ -873,7 +735,7 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div class="foot-brand"><span class="gorro"><svg class="hat" viewBox="0 0 100 80" aria-hidden="true"><use href="#i-hat"/></svg><img data-logo alt=""></span><div><b>DX STORE</b><span>Confiança sempre!</span></div></div>
+      <div class="foot-brand"><span class="festa"><svg class="chapeu" viewBox="0 0 60 80" aria-hidden="true"><use href="#i-chapeu"/></svg><img data-logo alt=""></span><div><b>DX STORE</b><span>Confiança sempre!</span></div></div>
       <div>
         <h3>Contato</h3>
         <ul>
@@ -947,43 +809,6 @@ const REFERENCIAS = [
 
 /* Opções do "Monte o seu pedido" */
 const QUER = ["Skins raras", "Armas evoluídas", "Emotes", "Pets", "Personagens", "Conta antiga"];
-/* =====================================================================
-   PROMOÇÕES DE NATAL: cada uma aparece só nos dias dela (horário de Brasília).
-   Fora das datas, a faixa, o adesivo e a seção somem sozinhos.
-   Para uma nova promo, copie um bloco e troque datas e textos.
-   ===================================================================== */
-const PROMOS = [
-  {
-    inicio: "2026-12-23", fim: "2026-12-23",
-    chip: "Promoção de Natal · Só 23/12",
-    linha1: "Compras acima de R$ 80",
-    destaque: "Passe Elite",
-    linha3: "de brinde! 🎁",
-    texto: "O presente de Natal da DX: só no dia 23/12, toda compra acima de R$ 80 leva o Passe Elite de brinde. Chama um ADM e garante o seu.",
-    regras: ["Só em 23/12", "Compras acima de R$ 80", "Passe Elite de brinde"],
-    barra: "<b>SÓ 23/12:</b> compras acima de R$ 80 ganham o <b>PASSE ELITE</b> de brinde",
-    barraCurta: "<b>23/12:</b> acima de R$ 80 = <b>Passe Elite</b> de brinde",
-    adesivo: "Só 23/12<b>Passe Elite</b>de brinde",
-    ticket: ["Presente de Natal DX", "Passe Elite", "de brinde nas compras acima de R$ 80"],
-    letras: "Válido somente em 23/12, para compras acima de R$ 80. Os detalhes do brinde são combinados com o ADM no PV.",
-    mensagem: "Fala, DX! Vim pelo site e quero aproveitar a promo de Natal: compra acima de R$ 80 com o Passe Elite de brinde 🎁",
-  },
-  {
-    inicio: "2026-12-24", fim: "2026-12-24",
-    chip: "Véspera de Natal · Só 24/12",
-    linha1: "Em todas as contas",
-    destaque: "30% OFF",
-    linha3: "só hoje! 🎄",
-    texto: "Presente de véspera de Natal da DX: só no dia 24/12, todas as contas estão com 30% de desconto. Chama um ADM, escolhe a sua e garante com desconto.",
-    regras: ["Só em 24/12", "Todas as contas", "30% de desconto"],
-    barra: "<b>SÓ HOJE, 24/12:</b> <b>30% DE DESCONTO</b> em todas as contas",
-    barraCurta: "<b>24/12:</b> <b>30% OFF</b> em todas as contas",
-    adesivo: "Só 24/12<b>30% OFF</b>em tudo",
-    ticket: ["Véspera de Natal DX", "30% OFF", "em todas as contas, só hoje"],
-    letras: "Válido somente em 24/12, para todas as contas. O desconto é aplicado no valor da conta ao fechar com o ADM no PV.",
-    mensagem: "Fala, DX! Vim pelo site e quero aproveitar a promo de véspera de Natal: 30% de desconto nas contas 🎄",
-  },
-];
 const MSG_PADRAO = "Fala, DX! Vim pelo site e quero garantir uma conta 🔥";
 
 /* ===================================================================== */
@@ -1056,8 +881,8 @@ function fita(id, itens) {
   const um = itens.map(t => `<span>${t}</span><i>✦</i>`).join("");
   $(id).innerHTML = um + um + um + um;
 }
-fita("#tape-a", ["Feliz Natal, família DX", "Contas de alta qualidade", "Entrega rápida", "Compra segura", "Confiança sempre"]);
-fita("#tape-b", ["🎄 Natal DX", "Promo de Natal", "Chama no PV", "Garanta sua conta", "Print no lobby", "🎁 Presentes todo dia"]);
+fita("#tape-a", ["Feliz 2027, família DX", "Contas de alta qualidade", "Entrega rápida", "Compra segura", "Confiança sempre"]);
+fita("#tape-b", ["🥂 Ano novo, conta nova", "Chama no PV", "Garanta sua conta", "Print no lobby", "🎆 Rumo a 2027"]);
 
 /* ---------- personagens de decoração ---------- */
 const shots = $("#shots"), frame = $("#frame");
@@ -1223,80 +1048,64 @@ $("#p-note").textContent = "Você escolhe o ADM e a mensagem abre pronta no What
 $("#p-send svg use").setAttribute("href", "#i-zap");
 pedido();
 
-/* ================= NATAL ================= */
-/* pisca-pisca */
+/* ================= ANO NOVO ================= */
 (() => {
-  const box = $("#luzes"), cores = ["#FF2A3D", "#FFD66B", "#2DB866", "#5AB0FF", "#F4EFEA"];
-  const n = Math.ceil(screen.width / 64) + 2;
-  box.innerHTML = Array.from({ length: n }, (_, i) => `<i style="--c:${cores[i % cores.length]};--a:${((i % 3) * .45).toFixed(2)}s"></i>`).join("");
+  const box = $("#luzes"), cores = ["#FFD66B", "#F4EFEA", "#FFC21A", "#FF2A3D"];
+  box.innerHTML = Array.from({ length: Math.ceil(screen.width / 64) + 2 }, (_, i) => `<i style="--c:${cores[i % cores.length]};--a:${((i % 4) * .4).toFixed(1)}s"></i>`).join("");
 })();
-
-/* neve caindo */
+/* contagem para a virada (horário de Brasília); some sozinha depois de 07/01 */
 (() => {
-  const c = $("#neve"); if (calmo || !c.getContext) return;
-  const x = c.getContext("2d"); let W, H, flocos = [], dpr = Math.min(devicePixelRatio || 1, 2), rodando = true;
+  const VIRADA = new Date("2027-01-01T00:00:00-03:00").getTime(), FIM = new Date("2027-01-08T00:00:00-03:00").getTime();
+  if (Date.now() >= FIM) return;
+  const bar = $("#virada"); bar.hidden = false;
+  const d2 = n => String(n).padStart(2, "0");
+  function tique() {
+    const s = Math.floor((VIRADA - Date.now()) / 1000);
+    if (s <= 0) { $("#vir-txt").innerHTML = "Feliz 2027, família DX! Ano novo, conta nova 🎆"; $("#vir-tempo").hidden = true; return; }
+    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    $("#vir-txt").innerHTML = `<span class="vl">Ano novo, conta nova na DX ·</span> faltam`;
+    $("#vir-tempo").textContent = `${d ? d + "d " : ""}${d2(h)}:${d2(m)}:${d2(s % 60)} pra 2027`;
+  }
+  tique(); setInterval(tique, 1000);
+})();
+/* fogos de artifício e confete dourado */
+(() => {
+  const c = $("#fogos"); if (calmo || !c.getContext) return;
+  const x = c.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+  let W, H, conf = [], part = [], prox = 0, rodando = true;
+  const CORES = ["#FFD66B", "#FFC21A", "#FFF3C9", "#FF2A3D", "#F4EFEA"];
   function medir() {
     W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(140, W / 9));
-    while (flocos.length < n) flocos.push(novo(true)); flocos.length = n;
+    const n = Math.round(Math.min(70, W / 18));
+    while (conf.length < n) conf.push(papel(true)); conf.length = n;
   }
-  function novo(qualquer) {
-    const r = Math.random() < .12 ? 7 + Math.random() * 6 : 1 + Math.random() * 2.6;
-    return { x: Math.random() * W, y: qualquer ? Math.random() * H : -20, r, v: .35 + r * .16 + Math.random() * .4, d: Math.random() * 6.28, g: r > 6, a: .5 + Math.random() * .5, rot: Math.random() * 6.28 };
+  function papel(qq) { return { x: Math.random() * W, y: qq ? Math.random() * H : -10, w: 4 + Math.random() * 5, h: 2 + Math.random() * 3, v: .6 + Math.random() * 1.1, r: Math.random() * 6.28, vr: (Math.random() - .5) * .12, d: Math.random() * 6.28, c: CORES[Math.random() * CORES.length | 0] }; }
+  function estouro() {
+    const cx = W * (.12 + Math.random() * .76), cy = H * (.12 + Math.random() * .35), cor = CORES[Math.random() * 4 | 0], n = 46 + Math.random() * 20 | 0, f = 2 + Math.random() * 2.2;
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = f * (.6 + Math.random() * .5); part.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, cor }); }
   }
-  function cristal(f) {
-    x.save(); x.translate(f.x, f.y); x.rotate(f.rot); x.strokeStyle = `rgba(255,255,255,${f.a})`; x.lineWidth = 1.3; x.beginPath();
-    for (let k = 0; k < 6; k++) { x.rotate(Math.PI / 3); x.moveTo(0, 0); x.lineTo(0, f.r); x.moveTo(0, f.r * .55); x.lineTo(f.r * .28, f.r * .8); x.moveTo(0, f.r * .55); x.lineTo(-f.r * .28, f.r * .8); }
-    x.stroke(); x.restore();
-  }
-  function quadro() {
+  function quadro(t) {
     if (!rodando) return;
     x.clearRect(0, 0, W, H);
-    for (const f of flocos) {
-      f.d += .01; f.y += f.v; f.x += Math.sin(f.d) * .45; f.rot += .004;
-      if (f.y > H + 20) Object.assign(f, novo(false));
-      if (f.g) cristal(f);
-      else { x.beginPath(); x.fillStyle = `rgba(255,255,255,${f.a})`; x.arc(f.x, f.y, f.r, 0, 6.283); x.fill(); }
+    if (t > prox) { estouro(); prox = t + 1800 + Math.random() * 2200; }
+    x.globalCompositeOperation = "lighter";
+    for (let i = part.length - 1; i >= 0; i--) {
+      const p = part[i]; p.x += p.vx; p.y += p.vy; p.vy += .035; p.vx *= .985; p.vy *= .985; p.vida -= .012;
+      if (p.vida <= 0) { part.splice(i, 1); continue; }
+      x.globalAlpha = p.vida * .9; x.fillStyle = p.cor; x.beginPath(); x.arc(p.x, p.y, 1.8, 0, 6.283); x.fill();
     }
+    x.globalCompositeOperation = "source-over";
+    for (const q of conf) {
+      q.y += q.v; q.d += .02; q.x += Math.sin(q.d) * .6; q.r += q.vr;
+      if (q.y > H + 10) Object.assign(q, papel(false));
+      x.save(); x.translate(q.x, q.y); x.rotate(q.r); x.globalAlpha = .75; x.fillStyle = q.c; x.fillRect(-q.w / 2, -q.h / 2, q.w, q.h * Math.abs(Math.cos(q.d * 2))); x.restore();
+    }
+    x.globalAlpha = 1;
     requestAnimationFrame(quadro);
   }
   medir(); addEventListener("resize", medir);
   document.addEventListener("visibilitychange", () => { rodando = !document.hidden; if (rodando) requestAnimationFrame(quadro); });
   requestAnimationFrame(quadro);
-})();
-
-/* promoção do dia */
-(() => {
-  const BR = "T00:00:00-03:00", agora = () => Date.now();
-  const dia = s => new Date(s + BR).getTime();
-  const fimDe = p => dia(p.fim) + 86400000;
-  const ativa = () => PROMOS.find(p => agora() >= dia(p.inicio) && agora() < fimDe(p)) || PROMOS.find(p => agora() < dia(p.inicio) && dia(p.inicio) - agora() < 86400000 * 2);
-  const p = ativa(); if (!p) return;
-  const set = (id, h) => { $(id).innerHTML = h; };
-  set("#pr-chip", esc(p.chip)); set("#pr-l1", esc(p.linha1)); set("#pr-l2", esc(p.destaque)); set("#pr-l3", esc(p.linha3)); set("#pr-texto", esc(p.texto));
-  set("#pr-regras", p.regras.map((r, i) => `<li><svg aria-hidden="true"><use href="#${["i-cal", "i-check", "i-gift"][i % 3]}"/></svg>${esc(r)}</li>`).join(""));
-  set("#pr-letras", esc(p.letras)); set("#pb-longa", p.barra); set("#pb-curta", p.barraCurta);
-  set("#tk-top", esc(p.ticket[0])); set("#tk-nome", esc(p.ticket[1])); set("#tk-sub", esc(p.ticket[2]));
-  $("#sticker span").innerHTML = p.adesivo;
-  ["#promo", "#promo-bar", "#sticker", "#nav-promo"].forEach(s => { $(s).hidden = false; });
-  const cta = $("#pr-cta"); cta.dataset.msg = p.mensagem;
-  const dois2 = n => String(n).padStart(2, "0");
-  function tique() {
-    const t = agora(), comecou = t >= dia(p.inicio), alvo = comecou ? fimDe(p) : dia(p.inicio);
-    if (t >= fimDe(p)) { location.reload(); return; }
-    let s = Math.max(0, Math.floor((alvo - t) / 1000));
-    const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
-    $("#cd-h").textContent = dois2(h); $("#cd-m").textContent = dois2(m); $("#cd-s").textContent = dois2(ss);
-    $("#pr-conta-lbl").textContent = comecou ? "A promoção acaba em" : "A promoção começa em";
-    $("#pb-tempo").textContent = (comecou ? "acaba em " : "começa em ") + `${dois2(h)}:${dois2(m)}:${dois2(ss)}`;
-  }
-  tique(); setInterval(tique, 1000);
-  /* presente que abre */
-  const g = $("#gift");
-  const abrirPresente = () => { g.classList.toggle("aberto"); $("#gift-dica").textContent = g.classList.contains("aberto") ? "Toque de novo pra fechar" : "Toque no presente"; };
-  $("#gift-btn").onclick = abrirPresente;
-  if (calmo) abrirPresente();
-  else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => { if (!g.classList.contains("aberto")) abrirPresente(); }, 700); io.disconnect(); } }), { threshold: .5 }); io.observe(g); }
 })();
 
 $("#ano").textContent = new Date().getFullYear();
