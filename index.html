@@ -787,7 +787,6 @@ const GRUPO = "https://chat.whatsapp.com/DM3zykyNL1P7wmIJCyxzkR";
 const INSTAGRAM = "https://www.instagram.com/dx___store7/";
 /* ADMs: o botão "Chamar no PV" deixa a pessoa escolher com quem falar */
 const ADMS = [
-  { nome: "Zanaki", tag: "zanaki_ofc", numero: "5581998171018" },
   { nome: "Zyron", tag: "zyron_ofc",  numero: "5511966937014" },
 ];
 
@@ -841,10 +840,14 @@ function fecharADM() { adm.classList.remove("on"); if (admVolta) admVolta.focus(
 $("#adm-x").onclick = fecharADM;
 adm.addEventListener("click", e => { if (e.target === adm) fecharADM(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && adm.classList.contains("on")) fecharADM(); });
-function linkPV(a) { a.href = "#"; a.setAttribute("role", "button"); }
+/* com um ADM só, o botão abre direto o WhatsApp dele; com mais de um, a pessoa escolhe */
+function linkPV(a) {
+  if (ADMS.length === 1) { abreFora(a, zap(ADMS[0].numero, a.dataset.msg || MSG_PADRAO)); a.removeAttribute("role"); }
+  else { a.href = "#"; a.setAttribute("role", "button"); }
+}
 $$("[data-pv]").forEach(a => {
   linkPV(a);
-  a.addEventListener("click", e => { e.preventDefault(); escolherADM(a.dataset.msg || MSG_PADRAO, a); });
+  a.addEventListener("click", e => { if (ADMS.length === 1) return; e.preventDefault(); escolherADM(a.dataset.msg || MSG_PADRAO, a); });
 });
 let avisoT;
 function aviso(t) {
